@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spin Gagnant</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Spin Gagnant</h1>
+      <p>Tournez la roue YOYO et gagnez des points ou des prix.</p>
+    </header>
+
+    <section class="game-panel">
+      <div class="wheel-container">
+        <div class="wheel" id="wheel"></div>
+        <div class="pointer">▲</div>
+      </div>
+
+      <button id="spinBtn">TOURNER</button>
+      <p class="info" id="turnInfo"></p>
+      <p class="result" id="resultText"></p>
+      <button id="rulesBtn" class="secondary">Règles</button>
+    </section>
+  </div>
+
+  <div class="modal" id="rulesModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="close-btn" id="closeRules">×</button>
+      <h2>Règles : Spin Gagnant</h2>
+      <p>Objectif : Tourner la roue de la fortune YOYO et gagner des points ou des prix.</p>
+      <p>Comment jouer :</p>
+      <ul>
+        <li>Cliquez sur le bouton "TOURNER" pour lancer la roue</li>
+        <li>La roue s'arrête aléatoirement sur une case</li>
+        <li>Gagnez les points ou le prix indiqué sur la case</li>
+      </ul>
+      <p>Récompenses possibles :</p>
+      <ul>
+        <li>10-100 points</li>
+        <li>Bouteille YOYO gratuite</li>
+        <li>Bon de réduction</li>
+        <li>Rejouez !</li>
+        <li>Perdu (essayez encore)</li>
+      </ul>
+      <p>Limite : 3 tours par jour</p>
+      <p>Bonne chance !</p>
+      <button class="modal-action" id="understoodBtn">Compris !</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
