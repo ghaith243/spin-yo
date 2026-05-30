@@ -3,51 +3,130 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spin Gagnant</title>
+
+  <title>Spin Gagnant | YOYO</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap"
+    rel="stylesheet"
+  >
+
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <div class="app">
-    <header>
-      <h1>Spin Gagnant</h1>
-      <p>Tournez la roue YOYO et gagnez des points ou des prix.</p>
-    </header>
 
-    <section class="game-panel">
-      <div class="wheel-container">
-        <div class="wheel" id="wheel"></div>
-        <div class="pointer">▲</div>
+<body>
+  <main class="app">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Chance gourmande</p>
+        <h1>Spin Gagnant <span>YOYO</span></h1>
+        <p class="subtitle">
+          Clique directement sur la roue YOYO pour gagner des points, des bonus ou une récompense gourmande.
+        </p>
       </div>
 
-      <button id="spinBtn">TOURNER</button>
-      <p class="info" id="turnInfo"></p>
-      <p class="result" id="resultText"></p>
-      <button id="rulesBtn" class="secondary">Règles</button>
+      <button id="rulesBtn" class="btn btn-soft" type="button">Règles</button>
     </section>
-  </div>
+
+    <section class="game-layout">
+      <section class="wheel-card">
+        <div class="wheel-top">
+          <div>
+            <h2>La roue des saveurs</h2>
+            <p>Tu as 3 tours par jour. Clique sur la roue pour lancer ton spin.</p>
+          </div>
+
+          <div class="turn-pill">
+            <span>Tours</span>
+            <strong id="turnBadge">0/3</strong>
+          </div>
+        </div>
+
+        <div class="wheel-zone">
+          <div
+            class="wheel-container"
+            id="wheelButton"
+            role="button"
+            tabindex="0"
+            aria-label="Cliquer pour tourner la roue"
+          >
+            <div class="pointer"></div>
+            <div class="wheel" id="wheel"></div>
+            <div class="wheel-center">
+              <strong>SPIN</strong>
+              <span>YOYO</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <p class="click-hint">Clique sur la roue pour jouer</p>
+          <p class="info" id="turnInfo">Tours utilisés aujourd'hui : 0 / 3</p>
+          <p class="result" id="resultText">Appuie sur la roue pour lancer le spin.</p>
+        </div>
+      </section>
+    </section>
+  </main>
 
   <div class="modal" id="rulesModal" aria-hidden="true">
     <div class="modal-content">
-      <button class="close-btn" id="closeRules">×</button>
+      <button class="close-btn" id="closeRules" type="button">×</button>
+
+      <p class="eyebrow">Comment jouer</p>
       <h2>Règles : Spin Gagnant</h2>
-      <p>Objectif : Tourner la roue de la fortune YOYO et gagner des points ou des prix.</p>
-      <p>Comment jouer :</p>
+
+      <p>
+        Objectif : tourner la roue YOYO et gagner des points ou des récompenses.
+      </p>
+
       <ul>
-        <li>Cliquez sur le bouton "TOURNER" pour lancer la roue</li>
-        <li>La roue s'arrête aléatoirement sur une case</li>
-        <li>Gagnez les points ou le prix indiqué sur la case</li>
+        <li>Clique directement sur la <strong>roue</strong> pour lancer le spin.</li>
+        <li>La roue s’arrête aléatoirement sur une case.</li>
+        <li>Tu gagnes les points ou la récompense affichée.</li>
+        <li>Tu as une limite de <strong>3 tours par jour</strong>.</li>
+        <li>Les tours sont réinitialisés chaque nouveau jour.</li>
       </ul>
-      <p>Récompenses possibles :</p>
-      <ul>
-        <li>10-100 points</li>
-        <li>Bouteille YOYO gratuite</li>
-        <li>Bon de réduction</li>
-        <li>Rejouez !</li>
-        <li>Perdu (essayez encore)</li>
-      </ul>
-      <p>Limite : 3 tours par jour</p>
-      <p>Bonne chance !</p>
-      <button class="modal-action" id="understoodBtn">Compris !</button>
+
+      <div class="rules-grid">
+        <div>
+          <strong>Points</strong>
+          <span>10, 20, 30, 50</span>
+        </div>
+
+        <div>
+          <strong>Bonus</strong>
+          <span>Bouteille ou réduction</span>
+        </div>
+
+        <div>
+          <strong>Chance</strong>
+          <span>Rejouez ou perdu</span>
+        </div>
+      </div>
+
+      <button class="btn btn-primary full" id="understoodBtn" type="button">Compris</button>
+    </div>
+  </div>
+
+  <div class="modal" id="resultModal" aria-hidden="true">
+    <div class="modal-content result-modal">
+      <button class="close-btn" id="closeResult" type="button">×</button>
+
+      <p class="eyebrow">Résultat</p>
+      <h2 id="modalResultTitle">Bravo !</h2>
+
+      <p id="modalResultText">
+        Ton résultat apparaîtra ici.
+      </p>
+
+      <div class="result-box">
+        <strong id="modalPrize">—</strong>
+        <span>gain obtenu</span>
+      </div>
+
+      <button class="btn btn-primary full" id="resultOkBtn" type="button">Continuer</button>
     </div>
   </div>
 
